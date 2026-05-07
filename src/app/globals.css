@@ -1,0 +1,160 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Danhajiya Home and Apartment LTD Theme (Orange & Black) */
+
+    /* Core Colors - Light Theme Base */
+    --background: 0 0% 100%; /* White */
+    --foreground: 20 10% 10%; /* Dark charcoal for text */
+
+    --card: 0 0% 100%;
+    --card-foreground: 20 10% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 10% 10%;
+
+    /* Branding Colors - Orange Theme */
+    /* Primary: #FF4500 (Vibrant Orange) -> HSL(18, 100%, 50%) */
+    --primary: 18 100% 50%;
+    --primary-foreground: 0 0% 100%; /* White text on Orange */
+
+    /* Accent: Light Orange tint */
+    --accent: 18 100% 96%;
+    --accent-foreground: 18 100% 30%;
+
+    --secondary: 20 10% 96%; /* Very Light Grayish */
+    --secondary-foreground: 20 10% 10%;
+
+    --muted: 20 10% 96%;
+    --muted-foreground: 20 5% 45%; /* Slate Grayish */
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 20 10% 90%;
+    --input: 20 10% 90%;
+    --ring: 18 100% 50%;
+
+    /* Chart Colors (Orange Palette) */
+    --chart-1: 18 100% 50%;
+    --chart-2: 25 100% 60%;
+    --chart-3: 15 100% 40%;
+    --chart-4: 30 100% 80%;
+    --chart-5: 20 10% 50%;
+
+    --radius: 0.5rem;
+
+    /* Sidebar colors */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 20 10% 15%;
+    --sidebar-primary: hsl(var(--primary));
+    --sidebar-primary-foreground: hsl(var(--primary-foreground));
+    --sidebar-accent: hsl(var(--accent));
+    --sidebar-accent-foreground: hsl(var(--primary));
+    --sidebar-border: 20 10% 90%;
+    --sidebar-ring: hsl(var(--ring));
+  }
+
+  .dark {
+    /* Dark Theme Overrides - Orange on Dark */
+    --background: 20 10% 5%;
+    --foreground: 20 5% 95%;
+
+    --card: 20 10% 8%;
+    --card-foreground: 20 5% 95%;
+
+    --popover: 20 10% 7%;
+    --popover-foreground: 20 5% 95%;
+
+    --primary: 18 100% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --accent: 18 100% 15%;
+    --accent-foreground: 18 100% 80%;
+
+    --secondary: 20 10% 12%;
+    --secondary-foreground: 20 5% 95%;
+
+    --muted: 20 10% 12%;
+    --muted-foreground: 20 5% 65%;
+
+    --border: 20 10% 15%;
+    --input: 20 10% 15%;
+    --ring: 18 100% 55%;
+
+    /* Dark Sidebar colors */
+    --sidebar-background: 20 10% 6%;
+    --sidebar-foreground: 20 5% 90%;
+    --sidebar-primary: hsl(var(--primary));
+    --sidebar-primary-foreground: hsl(var(--primary-foreground));
+    --sidebar-accent: 18 100% 12%;
+    --sidebar-accent-foreground: 20 5% 95%;
+    --sidebar-border: 20 10% 15%;
+    --sidebar-ring: hsl(var(--ring));
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-roboto), system-ui, sans-serif;
+  }
+}
+
+/* Custom calendar styling to match theme */
+.react-calendar {
+    background-color: hsl(var(--card));
+    color: hsl(var(--card-foreground));
+    border-color: hsl(var(--border));
+    border-radius: var(--radius);
+    padding: 0.5rem;
+}
+.react-calendar__navigation button {
+    color: hsl(var(--primary));
+    background-color: transparent;
+    border-radius: calc(var(--radius) - 4px);
+}
+.react-calendar__navigation button:enabled:hover,
+.react-calendar__navigation button:enabled:focus {
+    background-color: hsl(var(--accent));
+}
+.react-calendar__month-view__weekdays__weekday {
+    color: hsl(var(--muted-foreground));
+    font-weight: 500;
+}
+.react-calendar__tile {
+    color: hsl(var(--foreground));
+    background-color: transparent;
+    border-radius: calc(var(--radius) - 4px);
+}
+.react-calendar__tile:disabled {
+    color: hsl(var(--muted-foreground));
+    background-color: hsl(var(--muted)/0.2);
+}
+.react-calendar__tile:enabled:hover,
+.react-calendar__tile:enabled:focus {
+    background-color: hsl(var(--accent));
+}
+.react-calendar__tile--now {
+    background-color: hsl(var(--accent)) !important;
+    color: hsl(var(--accent-foreground)) !important;
+    font-weight: bold;
+}
+.react-calendar__tile--active {
+    background-color: hsl(var(--primary)) !important;
+    color: hsl(var(--primary-foreground)) !important;
+}
+.react-calendar__tile--active:enabled:hover,
+.react-calendar__tile--active:enabled:focus {
+    background-color: hsl(var(--primary)/0.9) !important;
+}
+
+.react-calendar, .react-calendar *, .react-calendar button {
+    font-family: var(--font-roboto), system-ui, sans-serif;
+}
